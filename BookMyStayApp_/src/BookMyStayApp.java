@@ -1,3 +1,6 @@
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 /**
  * ============================================================
  * MAIN CLASS - BookMyStayApp
@@ -5,6 +8,7 @@
  *
  * UC1: Application Entry & Welcome Message
  * UC2: Basic Room Types & Static Availability
+ * UC3: Centralized Room Inventory Management
  */
 public class BookMyStayApp {
 
@@ -17,6 +21,8 @@ public class BookMyStayApp {
         runUseCase1();
         System.out.println();
         runUseCase2();
+        System.out.println();
+        runUseCase3();
     }
 
     private static void runUseCase1() {
@@ -47,6 +53,22 @@ public class BookMyStayApp {
         System.out.println("Single Rooms: " + availableSingleRooms);
         System.out.println("Double Rooms: " + availableDoubleRooms);
         System.out.println("Suite Rooms : " + availableSuiteRooms);
+    }
+
+    private static void runUseCase3() {
+        System.out.println("UC3: Centralized Room Inventory Management");
+        System.out.println("------------------------------------------");
+
+        RoomInventory inventory = new RoomInventory();
+
+        // Pseudocode step 1: initialize the inventory in one central place.
+        System.out.println("Initial Inventory: " + inventory.getRoomAvailability());
+
+        // Pseudocode step 2: update one room type count in the central map.
+        inventory.updateAvailability("DoubleRoom", 4);
+
+        // Pseudocode step 3: read the same map as the single source of truth.
+        System.out.println("After Update      : " + inventory.getRoomAvailability());
     }
 }
 
@@ -96,4 +118,46 @@ class SuiteRoom extends Room {
     }
 }
 
+/** UC3 inventory: one central map for room availability counts. */
+class RoomInventory {
 
+    /**
+     * Stores available room count for each room type.
+     * * Key   -> Room type name
+     * Value -> Available room count
+     */
+    private final Map<String, Integer> roomAvailability;
+
+    /**
+     * Constructor initializes the inventory
+     * with default availability values.
+     */
+    public RoomInventory() {
+        roomAvailability = new LinkedHashMap<String, Integer>();
+        initializeInventory();
+    }
+
+    /**
+     * Initializes room availability data.
+     * * This method centralizes inventory setup
+     * instead of using scattered variables.
+     */
+    private void initializeInventory() {
+        roomAvailability.put("SingleRoom", 8);
+        roomAvailability.put("DoubleRoom", 5);
+        roomAvailability.put("SuiteRoom", 2);
+    }
+
+    /**
+     * Returns the current availability map.
+     * * @return map of room type to available count
+     */
+    public Map<String, Integer> getRoomAvailability() { return roomAvailability; }
+
+    /**
+     * Updates availability for a specific room type.
+     * * @param roomType the room type to update
+     * @param count new availability count
+     */
+    public void updateAvailability(String roomType, int count) { roomAvailability.put(roomType, count); }
+}
